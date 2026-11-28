@@ -8,12 +8,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="해샘 내 기록">
+<meta name="apple-mobile-web-app-title" content="내 기록">
 <meta name="theme-color" content="#eef3ff">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-48.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>해샘 내 기록</title>
+<title>내 기록</title>
 <style>
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { overscroll-behavior:none; }
@@ -34,19 +34,19 @@
 <body>
 <div id="wait" hidden><img src="icon-192.png" alt=""><div>불러오는 중…</div></div>
 <div id="guide" hidden>
-  <div class="top"><img src="icon-192.png" alt=""><h1>해샘 내 기록</h1></div>
+  <div class="top"><img src="icon-192.png" alt=""><h1>내 기록</h1></div>
   <div class="card"><h2>먼저 바탕화면에 아이콘을 만들어요</h2>아이콘을 만든 다음, <b>그 아이콘을 눌러</b> 열고 연결 코드를 넣어요.</div>
   <div class="card">
     <div class="step"><b class="no">1</b><div><b>사파리</b>(파란 나침반 모양)에서 이 화면을 열어요. 다른 앱 안에서 열었다면 <b>사파리로 열기</b>를 눌러요.</div></div>
     <div class="step"><b class="no">2</b><div><b>공유 버튼</b> <svg viewBox="0 0 24 24" width="26" height="26" style="vertical-align:middle" fill="none" stroke="#3f6fe3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="네모에서 화살표가 위로 나온 모양"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> 을 눌러요. 안 보이면 화면 아래의 <b>⋯</b> 을 먼저 눌러요.</div></div>
     <div class="step"><b class="no">3</b><div>목록을 위로 밀어서 <b>홈 화면에 추가</b>를 눌러요.</div></div>
     <div class="step"><b class="no">4</b><div>오른쪽 위의 <b>추가</b>를 눌러요.</div></div>
-    <div class="step"><b class="no">5</b><div>이 화면을 닫고, 바탕화면의 <b>해샘 내 기록</b> 아이콘을 눌러요.</div></div>
+    <div class="step"><b class="no">5</b><div>이 화면을 닫고, 바탕화면의 <b>내 기록</b> 아이콘을 눌러요.</div></div>
   </div>
   <button type="button" class="plain" id="skip">아이콘으로 열었는데도 이 화면이 보이면 여기를 눌러요</button>
 </div>
 <script>
-/* 해샘 내 기록 — 앱 화면(구글 Apps Script)을 담는 틀.
+/* 내 기록 — 앱 화면(구글 Apps Script)을 담는 틀.
    하는 일은 두 가지뿐: ① 연결 열쇠를 '이 폰의 이 주소' 저장 공간에 보관(구글 화면 안에서는 아이폰이 저장한 것을 지우기 때문) ② 홈 화면 아이콘.
    회원 정보는 이 페이지에 없고 보관하지도 않는다. 열쇠만으로는 열리지 않는다(회원이 정한 숫자 4자리가 더 필요). */
 (function () {
@@ -89,7 +89,7 @@
     document.getElementById('guide').hidden = true;
     document.getElementById('wait').hidden = false;
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-    frame = document.createElement('iframe'); frame.id = 'app'; frame.title = '해샘 내 기록'; frame.src = APP; document.body.appendChild(frame);
+    frame = document.createElement('iframe'); frame.id = 'app'; frame.title = '내 기록'; frame.src = APP; document.body.appendChild(frame);
   }
   // 아이폰은 사파리와 홈 화면 아이콘의 저장 공간이 따로라, 아이콘을 먼저 만들고 그 안에서 연결해야 한다
   if (ios && !standalone && !read().t) {
